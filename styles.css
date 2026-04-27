@@ -1,0 +1,1029 @@
+:root {
+  --purple: #372179;
+  --accent: #5b32b4;
+  --pink: #e33d82;
+  --orange: #f29f16;
+  --blue: #1d66b8;
+  --ink: #171627;
+  --muted: #6f6a80;
+  --line: #ece9f5;
+  --surface: #ffffff;
+  --page: #fbfbfe;
+  --shadow: 0 12px 34px rgba(35, 24, 88, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 72px);
+  padding: 0 clamp(24px, 5vw, 60px);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(226, 224, 235, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+}
+
+.brand img {
+  width: 100px;
+  height: auto;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 17.756px;
+  background: #d9d9d9;
+}
+
+.brand-event {
+  width: 90px;
+  color: #654cd7;
+  font-size: 18px;
+  line-height: normal;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  gap: clamp(20px, 2.1vw, 32px);
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8b8798;
+  scrollbar-width: none;
+}
+
+.main-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.main-nav .active {
+  color: #171627;
+}
+
+.social-links {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.social-links a {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+}
+
+.social-links img {
+  width: 35px;
+  height: 35px;
+}
+
+.hero {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.hero picture,
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section-wrap {
+  width: min(1200px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 32px;
+}
+
+.section-heading span {
+  width: 8px;
+  height: 32px;
+  border-radius: 4px;
+  background: #9c6ffb;
+  flex: 0 0 auto;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  margin: 0;
+  color: #2c2384;
+  font-size: 28px;
+  line-height: 42px;
+  font-weight: 700;
+}
+
+.section-heading.compact {
+  gap: 12px;
+  margin: 0;
+}
+
+.section-heading.compact h2 {
+  font-size: 24px;
+}
+
+.section-heading.compact span {
+  width: 8px;
+}
+
+.medal-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.intro-section {
+  display: grid;
+  grid-template-columns: minmax(0, 453fr) minmax(0, 675fr);
+  gap: clamp(32px, 5vw, 72px);
+  padding: 58px 0 0;
+}
+
+.intro-copy p {
+  margin: 0 0 32px;
+  color: #343434;
+  font-size: 18px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: 0.72px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #251268 0%, #533bbf 100%);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 22px;
+  font-weight: 700;
+  white-space: pre;
+}
+
+.sport-carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sport-card {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 0 24px 24px;
+  border-radius: 12px;
+  color: #ffffff;
+  overflow: hidden;
+  background: #251268;
+}
+
+.sport-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.sport-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.sport-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+}
+
+.sport-card-content span {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.sport-card-content strong {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.round-next {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 7.5px rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+.round-next img {
+  width: 15px;
+  height: 30px;
+}
+
+.medal-section {
+  display: grid;
+  grid-template-columns: minmax(0, 469fr) minmax(0, 683fr);
+  gap: clamp(32px, 4vw, 48px);
+  align-items: stretch;
+  padding-top: 120px;
+}
+
+.taiwan-card,
+.ranking-card {
+  height: 602px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.taiwan-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 24px 28px;
+}
+
+.card-title-row > a,
+.more-link {
+  color: #343434;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.more-link img {
+  width: 6.6px;
+  height: 12px;
+  transform: rotate(180deg);
+}
+
+.taiwan-card .section-heading.compact h2 {
+  color: #2c2384;
+  font-size: 28px;
+  line-height: 42px;
+  font-weight: 700;
+}
+
+.taiwan-stats {
+  display: grid;
+  grid-template-columns: repeat(3, calc((100% - 158px) / 3)) 48px 110px;
+  padding: 0 24px 32px;
+  text-align: center;
+  column-gap: 0;
+}
+
+.taiwan-stats div:nth-child(4) {
+  grid-column: 5;
+}
+
+.taiwan-stats strong {
+  display: block;
+  color: #d8a31a;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 40px;
+  line-height: 42px;
+  font-weight: 700;
+}
+
+.taiwan-stats div:nth-child(2) strong {
+  color: #9496a3;
+}
+
+.taiwan-stats div:nth-child(3) strong {
+  color: #c96e25;
+}
+
+.taiwan-stats div:nth-child(4) strong {
+  color: #2c2384;
+}
+
+.taiwan-stats span {
+  display: block;
+  margin-top: 12px;
+  color: #ca950d;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.56px;
+}
+
+.taiwan-stats div:nth-child(2) span {
+  color: #929398;
+}
+
+.taiwan-stats div:nth-child(3) span {
+  color: #c3681f;
+}
+
+.taiwan-stats div:nth-child(4) span {
+  color: #2c2384;
+}
+
+.athlete-feature {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #bfd0ef;
+}
+
+.athlete-feature img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.athlete-feature::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 82px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #42307c);
+}
+
+.athlete-feature p {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  margin: 0;
+  z-index: 1;
+  color: #ffffff;
+  font-family: Roboto, "Noto Sans TC", sans-serif;
+  font-size: 18px;
+  line-height: 42px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.carousel-dots {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-dots button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.carousel-dots .active {
+  width: 20px;
+  background: #ffffff;
+}
+
+.ranking-card {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 24px;
+}
+
+.ranking-card .card-title-row {
+  padding: 0;
+}
+
+.ranking-card .section-heading.compact h2 {
+  color: #2c2384;
+  font-size: 28px;
+  line-height: 42px;
+  font-weight: 700;
+}
+
+.ranking-card table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.ranking-card th {
+  height: 56px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f8;
+  color: #343434;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.ranking-card th:first-child,
+.ranking-card td:first-child {
+  width: 60px;
+  text-align: center;
+}
+
+.ranking-card th:nth-child(2),
+.ranking-card td:nth-child(2) {
+  width: auto;
+  padding-left: 12px;
+}
+
+.ranking-card th:nth-child(n + 3),
+.ranking-card td:nth-child(n + 3) {
+  width: 78px;
+  text-align: center;
+}
+
+.ranking-card td {
+  height: 68px;
+  border-bottom: 1px solid #f0f0f8;
+  color: #202437;
+  font-size: 24px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.ranking-card td:nth-child(2) {
+  color: #202437;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.country-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 68px;
+}
+
+.ranking-card td:nth-child(3) {
+  color: #d8a31a;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.ranking-card td:nth-child(4) {
+  color: #7a7e90;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.ranking-card td:nth-child(5) {
+  color: #c96e25;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.ranking-card td:nth-child(6) {
+  color: #2c2384;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.ranking-card .highlight {
+  background: linear-gradient(90deg, #341988 0%, #6646d2 100%);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ranking-card .highlight td {
+  height: 68px;
+  border-bottom: 0;
+  background: transparent;
+  color: #ffffff;
+}
+
+.ranking-card .highlight td:first-child {
+  border-radius: 16px 0 0 16px;
+}
+
+.ranking-card .highlight td:last-child {
+  border-radius: 0 16px 16px 0;
+}
+
+.ranking-card .highlight td:nth-child(2),
+.ranking-card .highlight td:nth-child(n + 3) {
+  color: #ffffff;
+}
+
+.flag {
+  width: 42px;
+  height: 29.647px;
+  flex: 0 0 auto;
+  object-fit: cover;
+}
+
+.news-section {
+  padding-top: 120px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 32px;
+}
+
+.news-card img {
+  width: 100%;
+  aspect-ratio: 390.4 / 219.6;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.news-card div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 0 4px;
+}
+
+.news-card span {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #4f269b;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.news-card time {
+  color: #929398;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.news-card h3,
+.main-video h3,
+.side-videos h3 {
+  margin: 13px 0 0;
+  color: #343434;
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 500;
+}
+
+.video-section {
+  padding: 120px 0 80px;
+}
+
+.video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 646fr) minmax(0, 506fr);
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.video-thumb {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1d1645;
+}
+
+.video-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.main-video-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 646 / 363;
+}
+
+.side-videos {
+  display: grid;
+  gap: 32px;
+}
+
+.side-videos article {
+  display: grid;
+  grid-template-columns: minmax(160px, 244px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.side-video-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 244 / 137.25;
+}
+
+.video-thumb button {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0;
+  z-index: 1;
+}
+
+.video-thumb button img {
+  width: 100%;
+  height: 100%;
+}
+
+.side-videos .video-thumb button {
+  width: 48px;
+  height: 48px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.site-footer {
+  min-height: 58px;
+  display: grid;
+  place-items: center;
+  border-top: 1px solid var(--line);
+  color: #a6a1b2;
+  background: #ffffff;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    min-height: 59px;
+    padding: 12px 24px;
+    row-gap: 10px;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .social-links {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .section-wrap {
+    width: min(100% - 32px, 680px);
+  }
+
+  .intro-section,
+  .medal-section,
+  .video-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .taiwan-card,
+  .ranking-card {
+    height: auto;
+  }
+
+  .athlete-feature {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex: none;
+  }
+
+  .main-video-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 646 / 363;
+  }
+
+  .sport-carousel {
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+    overflow-x: auto;
+  }
+
+  .round-next {
+    display: none;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding-inline: 16px;
+  }
+
+  .hero {
+    height: auto;
+  }
+
+  .hero img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .section-heading h1,
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .section-heading:not(.compact) {
+    margin-bottom: 24px;
+  }
+
+  .intro-section {
+    padding-top: 40px;
+  }
+
+  .intro-copy p {
+    font-size: 16px;
+    line-height: 28px;
+    letter-spacing: 0.72px;
+  }
+
+  .primary-button {
+    font-size: 16px;
+  }
+
+  .sport-carousel {
+    display: flex;
+    gap: 12px;
+  }
+
+  .sport-card {
+    width: 72vw;
+    min-width: 220px;
+  }
+
+  .medal-section,
+  .news-section,
+  .video-section {
+    padding-top: 72px;
+  }
+
+  .taiwan-stats {
+    grid-template-columns: repeat(3, 1fr) 18px 1.15fr;
+    padding: 0 20px 24px;
+    gap: 0;
+  }
+
+  .taiwan-card .card-title-row {
+    padding: 24px 20px;
+  }
+
+  .taiwan-stats div:nth-child(4) {
+    grid-column: 5;
+  }
+
+  .taiwan-card .section-heading.compact h2 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .taiwan-stats strong {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .taiwan-stats span {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .ranking-card {
+    padding: 24px 20px;
+    overflow: hidden;
+  }
+
+  .ranking-card .section-heading.compact {
+    gap: 10px;
+  }
+
+  .ranking-card .section-heading.compact h2 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .ranking-card th {
+    height: 44px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .ranking-card th:first-child,
+  .ranking-card td:first-child {
+    width: 30px;
+  }
+
+  .ranking-card th:nth-child(2),
+  .ranking-card td:nth-child(2) {
+    padding-left: 4px;
+  }
+
+  .ranking-card th:nth-child(n + 3),
+  .ranking-card td:nth-child(n + 3) {
+    width: 40px;
+  }
+
+  .ranking-card td {
+    height: 52px;
+    font-size: 17px;
+    line-height: 20px;
+  }
+
+  .ranking-card td:nth-child(2) {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .country-cell {
+    height: 52px;
+    gap: 0;
+  }
+
+  .ranking-card .flag {
+    display: none;
+  }
+
+  .ranking-card td:nth-child(3),
+  .ranking-card td:nth-child(4),
+  .ranking-card td:nth-child(5),
+  .ranking-card td:nth-child(6) {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .ranking-card .highlight td {
+    height: 52px;
+  }
+
+  .ranking-card .highlight {
+    border-radius: 12px;
+  }
+
+  .ranking-card .highlight td:first-child {
+    border-radius: 12px 0 0 12px;
+  }
+
+  .ranking-card .highlight td:last-child {
+    border-radius: 0 12px 12px 0;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .side-videos {
+    gap: 20px;
+  }
+
+  .side-videos article {
+    grid-template-columns: 140px 1fr;
+    gap: 14px;
+  }
+
+  .side-video-thumb {
+    width: 140px;
+    height: auto;
+    aspect-ratio: 244 / 137.25;
+    border-radius: 16px;
+  }
+
+  .side-videos .video-thumb button {
+    width: 32px;
+    height: 32px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .main-video .video-thumb button {
+    width: 56px;
+    height: 56px;
+    box-shadow: inset 0 0 0 1.75px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(17.5px);
+    -webkit-backdrop-filter: blur(17.5px);
+  }
+
+  .news-card h3,
+  .main-video h3,
+  .side-videos h3 {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
