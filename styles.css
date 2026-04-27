@@ -490,16 +490,38 @@ img {
   background: #bfd0ef;
 }
 
-.athlete-feature img {
+.athlete-feature > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms var(--ease-out), filter 320ms ease;
+  object-position: var(--slide-position, center);
+  opacity: 1;
+  transform: translateX(0) scale(var(--slide-scale, 1));
+  transition: opacity 860ms ease, transform 860ms var(--ease-out), filter 320ms ease;
 }
 
-.athlete-feature:hover img {
-  transform: scale(1.035);
+.athlete-feature:hover > img {
+  transform: translateX(0) scale(1.035);
   filter: brightness(1.04);
+}
+
+.athlete-feature > img.slide-enter {
+  transform: translateX(100%) scale(var(--slide-scale, 1));
+}
+
+.athlete-feature > img.slide-enter.is-active {
+  transform: translateX(0) scale(var(--slide-scale, 1));
+}
+
+.athlete-feature > img.slide-exit {
+  opacity: 0.96;
+  transform: translateX(-100%) scale(var(--slide-scale, 1));
+}
+
+.athlete-feature.is-transitioning > img {
+  filter: brightness(1.03);
 }
 
 .athlete-feature::after {
@@ -524,6 +546,21 @@ img {
   line-height: 42px;
   font-weight: 700;
   white-space: nowrap;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 360ms ease;
+}
+
+.athlete-feature p.caption-enter {
+  opacity: 0;
+}
+
+.athlete-feature p.caption-enter.is-active {
+  opacity: 1;
+}
+
+.athlete-feature p.caption-exit {
+  opacity: 0;
 }
 
 .carousel-dots {
@@ -699,6 +736,7 @@ img {
   width: 42px;
   height: 29.647px;
   flex: 0 0 auto;
+  border: 1px solid #dddddd;
   object-fit: cover;
 }
 
