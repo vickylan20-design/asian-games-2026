@@ -10,6 +10,7 @@
   --surface: #ffffff;
   --page: #fbfbfe;
   --shadow: 0 12px 34px rgba(35, 24, 88, 0.12);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
@@ -50,6 +51,7 @@ img {
   background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid rgba(226, 224, 235, 0.82);
   backdrop-filter: blur(14px);
+  animation: headerDrop 680ms var(--ease-out) both;
 }
 
 .brand {
@@ -57,6 +59,7 @@ img {
   align-items: center;
   gap: 12px;
   width: max-content;
+  transition: transform 260ms var(--ease-out), opacity 260ms ease;
 }
 
 .brand img {
@@ -81,6 +84,10 @@ img {
   white-space: nowrap;
 }
 
+.brand:hover {
+  transform: translateY(-1px);
+}
+
 .main-nav {
   display: flex;
   gap: clamp(20px, 2.1vw, 32px);
@@ -98,6 +105,18 @@ img {
 
 .main-nav .active {
   color: #171627;
+}
+
+.main-nav a,
+.social-links a {
+  transition: color 220ms ease, opacity 220ms ease, transform 220ms var(--ease-out);
+}
+
+.main-nav a:hover,
+.social-links a:hover {
+  color: #2c2384;
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
 .social-links {
@@ -122,6 +141,7 @@ img {
   width: 100%;
   overflow: hidden;
   background: #ffffff;
+  animation: heroReveal 900ms var(--ease-out) 80ms both;
 }
 
 .hero picture,
@@ -129,6 +149,11 @@ img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.hero img {
+  transform-origin: center;
+  animation: heroScale 1400ms var(--ease-out) 140ms both;
 }
 
 .section-wrap {
@@ -209,6 +234,19 @@ img {
   line-height: 22px;
   font-weight: 700;
   white-space: pre;
+  box-shadow: 0 10px 24px rgba(57, 31, 138, 0.18);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(57, 31, 138, 0.26);
+  filter: saturate(1.08);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(57, 31, 138, 0.18);
 }
 
 .sport-carousel {
@@ -229,6 +267,8 @@ img {
   color: #ffffff;
   overflow: hidden;
   background: #251268;
+  transition: transform 300ms var(--ease-out), box-shadow 300ms ease;
+  will-change: transform;
 }
 
 .sport-card-image {
@@ -238,6 +278,7 @@ img {
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+  transition: transform 520ms var(--ease-out), filter 320ms ease;
 }
 
 .sport-card-content {
@@ -248,6 +289,21 @@ img {
   gap: 4px;
   align-items: flex-start;
   width: 100%;
+  transition: transform 300ms var(--ease-out);
+}
+
+.sport-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(35, 24, 88, 0.18);
+}
+
+.sport-card:hover .sport-card-image {
+  transform: scale(1.05);
+  filter: brightness(1.06);
+}
+
+.sport-card:hover .sport-card-content {
+  transform: translateY(-2px);
 }
 
 .sport-icon {
@@ -283,11 +339,17 @@ img {
   place-items: center;
   padding: 0;
   transform: translateY(-50%);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms ease;
 }
 
 .round-next img {
   width: 15px;
   height: 30px;
+}
+
+.round-next:hover {
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
 }
 
 .medal-section {
@@ -305,6 +367,13 @@ img {
   background: var(--surface);
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
   overflow: hidden;
+  transition: transform 280ms var(--ease-out), box-shadow 280ms ease;
+}
+
+.taiwan-card:hover,
+.ranking-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(35, 24, 88, 0.14);
 }
 
 .taiwan-card {
@@ -332,12 +401,23 @@ img {
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+  transition: color 220ms ease, transform 220ms var(--ease-out);
 }
 
 .more-link img {
   width: 6.6px;
   height: 12px;
   transform: rotate(180deg);
+  transition: transform 220ms var(--ease-out);
+}
+
+.more-link:hover {
+  color: #2c2384;
+  transform: translateX(2px);
+}
+
+.more-link:hover img {
+  transform: rotate(180deg) translateX(-3px);
 }
 
 .taiwan-card .section-heading.compact h2 {
@@ -414,6 +494,12 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 520ms var(--ease-out), filter 320ms ease;
+}
+
+.athlete-feature:hover img {
+  transform: scale(1.035);
+  filter: brightness(1.04);
 }
 
 .athlete-feature::after {
@@ -457,10 +543,16 @@ img {
   border: 0;
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.75);
+  transition: width 220ms var(--ease-out), background 220ms ease, transform 220ms var(--ease-out);
 }
 
 .carousel-dots .active {
   width: 20px;
+  background: #ffffff;
+}
+
+.carousel-dots button:hover {
+  transform: scale(1.18);
   background: #ffffff;
 }
 
@@ -575,6 +667,14 @@ img {
   overflow: hidden;
 }
 
+.ranking-card tbody tr {
+  transition: background 220ms ease, transform 220ms var(--ease-out);
+}
+
+.ranking-card tbody tr:not(.highlight):hover {
+  background: rgba(92, 69, 210, 0.05);
+}
+
 .ranking-card .highlight td {
   height: 68px;
   border-bottom: 0;
@@ -617,6 +717,29 @@ img {
   aspect-ratio: 390.4 / 219.6;
   object-fit: cover;
   border-radius: 16px;
+  transition: transform 520ms var(--ease-out), filter 280ms ease;
+}
+
+.news-card {
+  border-radius: 16px;
+  transition: transform 280ms var(--ease-out);
+}
+
+.news-card:hover {
+  transform: translateY(-6px);
+}
+
+.news-card:hover img {
+  transform: scale(1.035);
+  filter: brightness(1.05) saturate(1.05);
+}
+
+.news-card h3 {
+  transition: color 220ms ease;
+}
+
+.news-card:hover h3 {
+  color: #2c2384;
 }
 
 .news-card div {
@@ -676,6 +799,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 520ms var(--ease-out), filter 280ms ease;
 }
 
 .video-thumb::after {
@@ -723,6 +847,7 @@ img {
   -webkit-backdrop-filter: blur(20px);
   padding: 0;
   z-index: 1;
+  transition: transform 220ms var(--ease-out), background 220ms ease, box-shadow 220ms ease;
 }
 
 .video-thumb button img {
@@ -736,6 +861,104 @@ img {
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
+}
+
+.video-thumb:hover > img {
+  transform: scale(1.035);
+  filter: brightness(1.08);
+}
+
+.video-thumb:hover button {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28), 0 10px 24px rgba(25, 17, 54, 0.2);
+}
+
+.side-videos article {
+  transition: transform 260ms var(--ease-out);
+}
+
+.side-videos article:hover {
+  transform: translateX(4px);
+}
+
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 720ms ease, transform 720ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-ready .sport-card.reveal.is-visible:hover,
+.motion-ready .news-card.reveal.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+.motion-ready .taiwan-card.reveal.is-visible:hover,
+.motion-ready .ranking-card.reveal.is-visible:hover {
+  transform: translateY(-4px);
+}
+
+.motion-ready .side-videos article.reveal.is-visible:hover {
+  transform: translateX(4px);
+}
+
+@keyframes headerDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroScale {
+  from {
+    transform: scale(1.025);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .motion-ready .reveal,
+  .motion-ready .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .site-footer {
